@@ -1,0 +1,103 @@
+// 1. VARIABLES
+$primary-color: #ffde06; // Neon Yellow/Gold
+$dark-bg: #0a0a0a;
+$card-bg: #1a1a1a;
+$white: #ffffff;
+$font-main: 'Montserrat', sans-serif;
+$font-heading: 'Oswald', sans-serif;
+
+// 2. MIXINS (Reusable logic)
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin transition-smooth {
+  transition: all 0.3s ease-in-out;
+}
+
+// 3. BASE STYLES
+body {
+  margin: 0;
+  background-color: $dark-bg;
+  color: $white;
+  font-family: $font-main;
+}
+
+// 4. HERO SECTION (Nesting Implementation)
+.hero {
+  height: 80vh;
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+              url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200');
+  background-size: cover;
+  @include flex-center;
+  text-align: center;
+
+  .container {
+    h1 {
+      font-family: $font-heading;
+      font-size: 5rem;
+      margin: 0;
+      span { color: $primary-color; } // Nested span
+    }
+
+    p {
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+  }
+}
+
+// 5. BUTTONS (Showing variable & mixin usage)
+.btn {
+  padding: 15px 35px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  @include transition-smooth;
+  border: 2px solid $primary-color;
+  margin: 10px;
+
+  &.btn-primary {
+    background: $primary-color;
+    color: black;
+    &:hover { background: transparent; color: $primary-color; }
+  }
+
+  &.btn-outline {
+    background: transparent;
+    color: $primary-color;
+    &:hover { background: $primary-color; color: black; }
+  }
+}
+
+// 6. FEATURES (Grid Implementation)
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 50px;
+  max-width: 1200px;
+  margin: -50px auto 0; // Pulls cards up over hero
+
+  .feature-card {
+    background: $card-bg;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    @include transition-smooth;
+
+    h3 { color: $primary-color; margin-bottom: 15px; }
+
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(255, 222, 6, 0.2);
+    }
+
+    &.active {
+      border: 1px solid $primary-color;
+    }
+  }
+}
